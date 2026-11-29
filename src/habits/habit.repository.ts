@@ -1,3 +1,83 @@
-import type { Habit } from './habit.model.js';
+import type { Pool } from '../shared/db.js';
+import type { Habit, HabitCreate, HabitUpdate } from './habit.model.js';
 
-export type HabitRow = Habit;
+type HabitRow = {
+  id: number;
+  user_id: number;
+  title: string;
+  category: string;
+  daily_target: number;
+  active: boolean;
+  created_at: Date;
+};
+
+const COLUMNS = 'id, user_id, title, category, daily_target, active, created_at';
+
+function toHabit(row: HabitRow): Habit {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    title: row.title,
+    category: row.category,
+    dailyTarget: row.daily_target,
+    active: row.active,
+    createdAt: row.created_at.toISOString(),
+  };
+}
+
+export function createHabitRepository(pool: Pool) {
+  async function findAll(): Promise<Habit[]> {
+    const { rows } = await pool.query<HabitRow>(
+      `SELECT ${COLUMNS} FROM habits ORDER BY created_at DESC, id DESC LIMIT 500`
+    );
+    return rows.map(toHabit);
+  }
+
+  async function findById(id: number): Promise<Habit | null> {
+    const { rows } = await pool.query<HabitRow>(
+      `SELECT ${COLUMNS} FROM habits WHERE id = $1`,
+      [id]
+    );
+    return rows[0] ? toHabit(rows[0]) : null;
+  }
+
+  async function create(input: HabitCreate): Promise<Habit> {
+    const { rows } = await pool.query<HabitRow>(
+      `INSERT INTO habits (user_id, title, category, daily_target, active)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING ${COLUMNS}`,
+      [input.userId, input.title, input.category, input.dailyTarget, input.active]
+    );
+    return toHabit(rows[0]);
+  }
+
+  async function update(id: number, input: HabitUpdate): Promise<Habit | null> {
+    const current = await findById(id);
+    if (!current) {
+      return null;
+    }
+
+    const nextTitle = input.title ?? current.title;
+    const nextCategory = input.category ?? current.category;
+    const nextDailyTarget = input.dailyTarget ?? current.dailyTarget;
+    const nextActive = input.active ?? current.active;
+
+    const { rows } = await pool.query<HabitRow>(
+      `UPDATE habits
+       SET title = $2, category = $3, daily_target = $4, active = $5
+       WHERE id = $1
+       RETURNING ${COLUMNS}`,
+      [id, nextTitle, nextCategory, nextDailyTarget, nextActive]
+    );
+    return rows[0] ? toHabit(rows[0]) : null;
+  }
+
+  async function remove(id: number): Promise<boolean> {
+    const result = await pool.query('DELETE FROM habits WHERE id = $1', [id]);
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  return { findAll, findById, create, update, remove };
+}
+
+export type HabitRepository = ReturnType<typeof createHabitRepository>;
