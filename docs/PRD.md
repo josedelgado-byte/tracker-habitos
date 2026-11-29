@@ -74,16 +74,39 @@ Lo que NO se construye en el MVP:
 
 ```mermaid
 erDiagram
-  HABIT ||--o { HABIT_LOG : registra }
-  HABIT {
-    int id PK
-    text title
-    text category
-    int daily_target
-    boolean active
-  }
-  HABIT_LOG 
-    int id PK
-    int habit_id FK
-    date log_date
-    int completed_count
+    USER ||--o{ HABIT : tiene
+    HABIT ||--o{ HABIT_LOG : registra
+    HABIT ||--o{ HABIT_TAG : clasifica
+    TAG ||--o{ HABIT_TAG : etiqueta
+
+    USER {
+        int id PK
+        text email UK
+        text name
+        timestamp created_at
+    }
+    HABIT {
+        int id PK
+        int user_id FK
+        text title
+        text category
+        int daily_target
+        boolean active
+        timestamp created_at
+    }
+    HABIT_LOG {
+        int id PK
+        int habit_id FK
+        date log_date
+        int completed_count
+    }
+    TAG {
+        int id PK
+        text name UK
+        text color
+    }
+    HABIT_TAG {
+        int habit_id PK,FK
+        int tag_id PK,FK
+    }
+```
