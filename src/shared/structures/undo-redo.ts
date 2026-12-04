@@ -90,11 +90,11 @@ export function bindUndoRedoShortcuts(
 
   target.addEventListener('keydown', handler as EventListener);
   return () => {
-    if (typeof (target as { removeEventListener?: unknown }).removeEventListener === 'function') {
-      (target as { removeEventListener: (type: string, fn: EventListener) => void }).removeEventListener(
-        'keydown',
-        handler as EventListener,
-      );
+    const maybeRemovable = target as unknown as {
+      removeEventListener?: (type: string, fn: EventListener) => void;
+    };
+    if (typeof maybeRemovable.removeEventListener === 'function') {
+      maybeRemovable.removeEventListener('keydown', handler as EventListener);
     }
   };
 }
