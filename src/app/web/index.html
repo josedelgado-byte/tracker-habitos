@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mi producto · proyecto de Lenguaje de Programación" />
+    <meta name="description" content="Mi producto Â· proyecto de Lenguaje de ProgramaciÃ³n" />
     <title>Mi producto</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -17,7 +17,7 @@
       <section aria-labelledby="new-task-title">
         <h2 id="new-task-title">Nueva tarea</h2>
         <form id="task-form" novalidate>
-          <label for="task-title">Título</label>
+          <label for="task-title">TÃ­tulo</label>
           <div class="row">
             <input id="task-title" name="title" type="text" maxlength="120" required autocomplete="off" />
             <button type="submit">Agregar</button>
@@ -29,12 +29,18 @@
       <section aria-labelledby="list-title">
         <h2 id="list-title">Tareas <span id="task-count" class="count"></span></h2>
         <ul id="task-list" class="task-list"></ul>
-        <p id="empty-state" class="muted" hidden>Todavía no hay tareas.</p>
+        <p id="empty-state" class="muted" hidden>TodavÃ­a no hay tareas.</p>
       </section>
-    </main>
+        <section id="report-section" aria-labelledby="report-title">
+      <h2 id="report-title">Reporte por categoría (JOIN + GROUP BY)</h2>
+      <div id="habit-report-container">
+        <p class="muted">Cargando reporte...</p>
+      </div>
+    </section>
+  </main>
 
     <footer class="site-footer">
-      <p>Lenguaje de Programación · 2026</p>
+      <p>Lenguaje de ProgramaciÃ³n Â· 2026</p>
     </footer>
 
     <script type="module" src="./main.ts"></script>

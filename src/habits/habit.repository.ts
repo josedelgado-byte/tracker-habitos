@@ -1,3 +1,4 @@
+import { runInTransaction } from '../shared/db.js';
 import type { Pool } from '../shared/db.js';
 import type { Habit, HabitCreate, HabitUpdate } from './habit.model.js';
 
@@ -77,7 +78,63 @@ export function createHabitRepository(pool: Pool) {
     return (result.rowCount ?? 0) > 0;
   }
 
-  return { findAll, findById, create, update, remove };
+    async function getCategoryReport(): Promise<HabitCategoryReportRow[]> {
+    const { rows } = await pool.query<{
+      category: string;
+      habit_count: string | number;
+      total_target: string | number;
+      total_completed: string | number;
+    }>(
+      `SELECT
+         h.category,
+         COUNT(DISTINCT h.id) AS habit_count,
+         COALESCE(SUM(DISTINCT h.daily_target), 0) AS total_target,
+         COALESCE(SUM(hl.completed_count), 0) AS total_completed
+       FROM habits h
+       LEFT JOIN habit_logs hl ON hl.habit_id = h.id
+       GROUP BY h.category
+       ORDER BY h.category ASC`
+    );
+
+    return rows.map((r: { category: string; habit_count: string | number; total_target: string | number; total_completed: string | number }) => ({
+      category: r.category,
+      habitCount: Number(r.habit_count),
+      totalTarget: Number(r.total_target),
+      totalCompleted: Number(r.total_completed),
+    }));
+  }
+
+  
+  async function createWithInitialLog(
+    input: HabitCreate,
+    initialCompletedCount = 0,
+    logDate: string = new Date().toISOString().slice(0, 10)
+  ): Promise<Habit> {
+    return runInTransaction(pool, async (client) => {
+      const { rows } = await client.query<HabitRow>(
+        `INSERT INTO habits (user_id, title, category, daily_target, active) VALUES ($1, $2, $3, $4, $5) RETURNING ${COLUMNS}`,
+        [input.userId, input.title, input.category ?? 'general', input.dailyTarget ?? 1, input.active ?? true]
+      );
+      const created = toHabit(rows[0]);
+      await client.query(
+        `INSERT INTO habit_logs (habit_id, log_date, completed_count) VALUES ($1, $2::date, $3) ON CONFLICT (habit_id, log_date) DO UPDATE SET completed_count = habit_logs.completed_count + EXCLUDED.completed_count`,
+        [created.id, logDate, initialCompletedCount]
+      );
+      return created;
+    });
+  }
+
+  return { findAll, findById, create, update, remove, getCategoryReport, createWithInitialLog };
 }
+
+
+export type HabitCategoryReportRow = {
+  category: string;
+  habitCount: number;
+  totalTarget: number;
+  totalCompleted: number;
+};
+
+
 
 export type HabitRepository = ReturnType<typeof createHabitRepository>;

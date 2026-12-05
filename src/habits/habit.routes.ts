@@ -8,6 +8,7 @@ const IdParam = z.coerce.number().int().positive();
 export function createHabitRouter(habits: HabitRepository): Router {
   const router = Router();
 
+  router.get('/report', async (_req, res, next) => { try { const report = await habits.getCategoryReport(); res.json({ data: report }); } catch (err) { next(err); } });
   router.get('/', async (_req, res) => {
     res.json(await habits.findAll());
   });
@@ -15,7 +16,7 @@ export function createHabitRouter(habits: HabitRepository): Router {
   router.get('/:id', async (req, res) => {
     const habit = await habits.findById(IdParam.parse(req.params.id));
     if (!habit) {
-      res.status(404).json({ error: 'Hábito no encontrado' });
+      res.status(404).json({ error: 'HÃƒÂ¡bito no encontrado' });
       return;
     }
     res.json(habit);
@@ -29,7 +30,7 @@ export function createHabitRouter(habits: HabitRepository): Router {
   router.put('/:id', async (req, res) => {
     const habit = await habits.update(IdParam.parse(req.params.id), HabitUpdateInput.parse(req.body));
     if (!habit) {
-      res.status(404).json({ error: 'Hábito no encontrado' });
+      res.status(404).json({ error: 'HÃƒÂ¡bito no encontrado' });
       return;
     }
     res.json(habit);
