@@ -1,4 +1,4 @@
-// Pruebas de ordenamiento y bÃºsqueda.
+// Pruebas de ordenamiento y bÃƒÂºsqueda.
 // Las marcadas con `it.todo` son tuyas: cuando implementes el algoritmo, cambia
 // `it.todo('...')` por `it('...', () => { ... })` y escribe la prueba.
 import { describe, expect, it } from 'vitest';
@@ -8,7 +8,7 @@ import { sortHabitsByThreeCriteria } from '../../src/habits/habit.sort.js';
 const byNumber = (a: number, b: number) => a - b;
 
 describe('bubbleSort (ejemplo resuelto)', () => {
-  it('ordena nÃºmeros de menor a mayor', () => {
+  it('ordena nÃƒÂºmeros de menor a mayor', () => {
     expect(bubbleSort([5, 3, 8, 1, 9, 2], byNumber)).toEqual([1, 2, 3, 5, 8, 9]);
   });
 
@@ -18,7 +18,7 @@ describe('bubbleSort (ejemplo resuelto)', () => {
     expect(original).toEqual([3, 1, 2]);
   });
 
-  it('maneja arreglos vacÃ­os, de un elemento y con repetidos', () => {
+  it('maneja arreglos vacÃƒÂ­os, de un elemento y con repetidos', () => {
     expect(bubbleSort([], byNumber)).toEqual([]);
     expect(bubbleSort([42], byNumber)).toEqual([42]);
     expect(bubbleSort([2, 1, 2, 1, 3], byNumber)).toEqual([1, 1, 2, 2, 3]);
@@ -34,7 +34,7 @@ describe('bubbleSort (ejemplo resuelto)', () => {
 });
 
 describe('mergeSort (H4.1)', () => {
-  it('ordena nÃºmeros de menor a mayor', () => {
+  it('ordena nÃƒÂºmeros de menor a mayor', () => {
     expect(mergeSort([5, 3, 8, 1, 9, 2], byNumber)).toEqual([1, 2, 3, 5, 8, 9]);
   });
 
@@ -54,7 +54,7 @@ describe('mergeSort (H4.1)', () => {
     ]);
   });
 
-  it('da el mismo resultado que Array.prototype.sort con 10.000 nÃºmeros al azar', () => {
+  it('da el mismo resultado que Array.prototype.sort con 10.000 nÃƒÂºmeros al azar', () => {
     const randomNums = Array.from({ length: 10_000 }, (_, idx) => ((idx * 7919 + 104729) % 100_000) - 50_000);
     const expected = [...randomNums].sort(byNumber);
     expect(mergeSort(randomNums, byNumber)).toEqual(expected);
@@ -62,7 +62,7 @@ describe('mergeSort (H4.1)', () => {
 });
 
 describe('quickSort (H4.1)', () => {
-  it('ordena nÃºmeros de menor a mayor', () => {
+  it('ordena nÃƒÂºmeros de menor a mayor', () => {
     expect(quickSort([5, 3, 8, 1, 9, 2], byNumber)).toEqual([1, 2, 3, 5, 8, 9]);
   });
 
@@ -77,10 +77,7 @@ describe('quickSort (H4.1)', () => {
   });
 });
 
-describe('binarySearch (H4.2)', () => {
-  it.todo('encuentra el Ã­ndice de un elemento existente');
-  it.todo('devuelve -1 si el elemento no estÃ¡');
-});
+
 describe('sortHabitsByThreeCriteria (H4.1 - 3 criterios)', () => {
   it('ordena por criterio 1, desempata por criterio 2 y luego por criterio 3', () => {
     const sample = [
