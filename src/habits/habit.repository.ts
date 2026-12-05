@@ -77,7 +77,43 @@ export function createHabitRepository(pool: Pool) {
     return (result.rowCount ?? 0) > 0;
   }
 
-  return { findAll, findById, create, update, remove };
+    async function getCategoryReport(): Promise<HabitCategoryReportRow[]> {
+    const { rows } = await pool.query<{
+      category: string;
+      habit_count: string | number;
+      total_target: string | number;
+      total_completed: string | number;
+    }>(
+      `SELECT
+         h.category,
+         COUNT(DISTINCT h.id) AS habit_count,
+         COALESCE(SUM(DISTINCT h.daily_target), 0) AS total_target,
+         COALESCE(SUM(hl.completed_count), 0) AS total_completed
+       FROM habits h
+       LEFT JOIN habit_logs hl ON hl.habit_id = h.id
+       GROUP BY h.category
+       ORDER BY h.category ASC`
+    );
+
+    return rows.map((r: { category: string; habit_count: string | number; total_target: string | number; total_completed: string | number }) => ({
+      category: r.category,
+      habitCount: Number(r.habit_count),
+      totalTarget: Number(r.total_target),
+      totalCompleted: Number(r.total_completed),
+    }));
+  }
+
+  return { findAll, findById, create, update, remove, getCategoryReport };
 }
+
+
+export type HabitCategoryReportRow = {
+  category: string;
+  habitCount: number;
+  totalTarget: number;
+  totalCompleted: number;
+};
+
+
 
 export type HabitRepository = ReturnType<typeof createHabitRepository>;
