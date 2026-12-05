@@ -1,3 +1,4 @@
+import { runInTransaction } from '../shared/db.js';
 import type { Pool } from '../shared/db.js';
 import type { Habit, HabitCreate, HabitUpdate } from './habit.model.js';
 
@@ -103,7 +104,27 @@ export function createHabitRepository(pool: Pool) {
     }));
   }
 
-  return { findAll, findById, create, update, remove, getCategoryReport };
+  
+  async function createWithInitialLog(
+    input: HabitCreate,
+    initialCompletedCount = 0,
+    logDate: string = new Date().toISOString().slice(0, 10)
+  ): Promise<Habit> {
+    return runInTransaction(pool, async (client) => {
+      const { rows } = await client.query<HabitRow>(
+        `INSERT INTO habits (user_id, title, category, daily_target, active) VALUES ($1, $2, $3, $4, $5) RETURNING ${COLUMNS}`,
+        [input.userId, input.title, input.category ?? 'general', input.dailyTarget ?? 1, input.active ?? true]
+      );
+      const created = toHabit(rows[0]);
+      await client.query(
+        `INSERT INTO habit_logs (habit_id, log_date, completed_count) VALUES ($1, $2::date, $3) ON CONFLICT (habit_id, log_date) DO UPDATE SET completed_count = habit_logs.completed_count + EXCLUDED.completed_count`,
+        [created.id, logDate, initialCompletedCount]
+      );
+      return created;
+    });
+  }
+
+  return { findAll, findById, create, update, remove, getCategoryReport, createWithInitialLog };
 }
 
 
