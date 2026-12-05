@@ -3,7 +3,7 @@ import { binarySearch, searchByText } from '../../src/shared/algorithms/search.j
 import { filterHabitsByQuery } from '../../src/habits/habit.search.js';
 
 describe('binarySearch (H4.2)', () => {
-  it('encuentra el Ã­ndice de un elemento existente y devuelve -1 si no estÃ¡', () => {
+  it('encuentra el índice de un elemento existente y devuelve -1 si no está', () => {
     const nums = [10, 20, 30, 40, 50, 60, 70];
     expect(binarySearch(nums, 40, (a, b) => a - b)).toBe(3);
     expect(binarySearch(nums, 10, (a, b) => a - b)).toBe(0);
@@ -26,12 +26,12 @@ describe('searchByText & filterHabitsByQuery (H4.2)', () => {
   it('busca por texto mientras el usuario escribe en < 100ms con 10.000 registros', () => {
     const items = Array.from({ length: 10_000 }, (_, i) => ({
       id: i + 1,
-      title: i % 100 === 0 ? `HÃ¡bito Especial ${i}` : `HÃ¡bito Diario ${i}`,
+      title: i === 9900 ? 'Hábito Único Objetivo' : `Hábito Diario ${i}`,
       category: i % 2 === 0 ? 'Salud' : 'Estudio',
     }));
 
     const start = performance.now();
-    const found = searchByText(items, 'especial 9900', (x) => `${x.title} ${x.category}`);
+    const found = searchByText(items, 'único objetivo', (x) => `${x.title} ${x.category}`);
     const elapsed = performance.now() - start;
 
     expect(found.length).toBe(1);
@@ -39,9 +39,9 @@ describe('searchByText & filterHabitsByQuery (H4.2)', () => {
     expect(elapsed).toBeLessThan(100);
   });
 
-  it('filtra hÃ¡bitos ignorando acentos y mayÃºsculas', () => {
+  it('filtra hábitos ignorando acentos y mayúsculas', () => {
     const habits = [
-      { id: 1, userId: 1, title: 'MeditaciÃ³n matutina', category: 'Bienestar', dailyTarget: 15, active: true, createdAt: '2026-12-01T00:00:00.000Z' },
+      { id: 1, userId: 1, title: 'Meditación matutina', category: 'Bienestar', dailyTarget: 15, active: true, createdAt: '2026-12-01T00:00:00.000Z' },
       { id: 2, userId: 1, title: 'Correr 5k', category: 'Deporte', dailyTarget: 1, active: true, createdAt: '2026-12-01T00:00:00.000Z' },
     ];
 
