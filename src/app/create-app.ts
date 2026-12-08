@@ -11,6 +11,7 @@ import { createTaskRepository } from '../tasks/task.repository.ts';
 import { createTaskRouter } from '../tasks/task.routes.ts';
 import { createHabitRepository } from '../habits/habit.repository.js';
 import { createHabitRouter } from '../habits/habit.routes.js';
+import { userRouter } from '../users/user.routes.js';
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 
@@ -41,6 +42,7 @@ export function createApp({ pool }: { pool: Pool }) {
   // Una línea por funcionalidad. Cuando agregues src/sales, aquí va /api/sales.
   app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
   app.use('/api/habits', createHabitRouter(createHabitRepository(pool)));
+  app.use('/api/users', userRouter);
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
