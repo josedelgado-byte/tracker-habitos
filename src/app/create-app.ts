@@ -9,8 +9,8 @@ import type { Pool } from '../shared/db.ts';
 import { logger } from '../shared/logger.ts';
 import { createTaskRepository } from '../tasks/task.repository.ts';
 import { createTaskRouter } from '../tasks/task.routes.ts';
-import { createHabitRepository } from '../habits/habit.repository.js';
-import { createHabitRouter } from '../habits/habit.routes.js';
+import { createHabitRepository } from '../habits/habit.repository.ts';
+import { createHabitRouter } from '../habits/habit.routes.ts';
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 

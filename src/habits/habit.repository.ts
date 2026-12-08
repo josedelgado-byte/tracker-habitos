@@ -1,6 +1,6 @@
-import { runInTransaction } from '../shared/db.js';
-import type { Pool } from '../shared/db.js';
-import type { Habit, HabitCreate, HabitUpdate } from './habit.model.js';
+import { runInTransaction } from '../shared/db.ts';
+import type { Pool } from '../shared/db.ts';
+import type { Habit, HabitCreate, HabitUpdate } from './habit.model.ts';
 
 type HabitRow = {
   id: number;

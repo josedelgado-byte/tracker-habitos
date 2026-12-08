@@ -1,3 +1,3 @@
-import type { HabitLog } from './habit-log.model.js';
+import type { HabitLog } from './habit-log.model.ts';
 
 export type HabitLogRow = HabitLog;

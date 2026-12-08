@@ -1,3 +1,3 @@
-import type { Tag } from './tag.model.js';
+import type { Tag } from './tag.model.ts';
 
 export type TagRow = Tag;

@@ -1,4 +1,4 @@
-import { Stack } from './stack.js';
+import { Stack } from './stack.ts';
 
 export interface ReversibleAction<TState = unknown> {
   label: string;

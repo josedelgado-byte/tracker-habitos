@@ -1,5 +1,5 @@
-import { searchByText } from '../shared/algorithms/search.js';
-import type { Habit } from './habit.model.js';
+import { searchByText } from '../shared/algorithms/search.ts';
+import type { Habit } from './habit.model.ts';
 
 /**
  * Filtra hábitos por texto (título o categoría) mientras el usuario escribe.
