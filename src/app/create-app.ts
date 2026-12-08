@@ -1,7 +1,4 @@
-// Arma la aplicación Express: conecta las rutas de cada funcionalidad del producto.
-// Recibe sus dependencias (el pool de la base de datos) en lugar de crearlas: así las
-// pruebas de integración pueden pasar la base de pruebas.
-import { existsSync } from 'node:fs';
+﻿import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express, { type ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
@@ -11,6 +8,8 @@ import { createTaskRepository } from '../tasks/task.repository.ts';
 import { createTaskRouter } from '../tasks/task.routes.ts';
 import { createHabitRepository } from '../habits/habit.repository.ts';
 import { createHabitRouter } from '../habits/habit.routes.ts';
+import { createUserRepository } from '../users/user.repository.ts';
+import { createUserRouter } from '../users/user.routes.ts';
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 
@@ -38,7 +37,7 @@ export function createApp({ pool }: { pool: Pool }) {
     res.json({ status: 'ok' });
   });
 
-  // Una línea por funcionalidad. Cuando agregues src/sales, aquí va /api/sales.
+  app.use('/api/users', createUserRouter(createUserRepository(pool)));
   app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
   app.use('/api/habits', createHabitRouter(createHabitRepository(pool)));
 
@@ -46,10 +45,9 @@ export function createApp({ pool }: { pool: Pool }) {
     res.status(404).json({ error: 'Ruta no encontrada' });
   });
 
-  // En producción el mismo servidor entrega el frontend ya construido (npm run build).
   if (existsSync(webDist)) {
     app.use(express.static(webDist));
-    app.get(/^\/(?!api\/).*/, (_req, res) => {
+    app.get(/^(?!\/api\/).*/, (_req, res) => {
       res.sendFile(path.join(webDist, 'index.html'));
     });
   }
