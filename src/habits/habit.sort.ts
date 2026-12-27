@@ -1,5 +1,5 @@
-import { mergeSort, type Compare } from '../shared/algorithms/sort.js';
-import type { Habit } from './habit.model.js';
+import { mergeSort, type Compare } from '../shared/algorithms/sort.ts';
+import type { Habit } from './habit.model.ts';
 
 export type HabitSortField = 'title' | 'category' | 'dailyTarget' | 'createdAt' | 'active';
 export type SortDirection = 'asc' | 'desc';

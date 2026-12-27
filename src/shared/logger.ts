@@ -17,4 +17,7 @@ export const logger = {
   debug(message: string): void {
     if (debugEnabled) console.log(`${stamp()} DEBUG ${message}`);
   },
+  close(): void {
+    console.log(`${stamp()} INFO  Log cerrado.`);
+  }
 };

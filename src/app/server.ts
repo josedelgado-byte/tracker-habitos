@@ -20,6 +20,16 @@ const server = app.listen(config.port, () => {
 // a mitad de una petición y se pueden perder datos.
 let closing = false;
 
+function flushPendingAndCloseLogs(signal: NodeJS.Signals): void {
+  try {
+    // Espacio reservado para guardar estado pendiente antes de cerrar el log
+  } catch (err) {
+    logger.error('Error al cerrar logs antes de salir', err);
+  } finally {
+    logger.close();
+  }
+}
+
 function shutdown(signal: NodeJS.Signals): void {
   if (closing) return;
   closing = true;
