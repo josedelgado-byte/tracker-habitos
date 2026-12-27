@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿import { Router, type NextFunction, type Request, type Response } from 'express';
 import { hashPassword, verifyPassword } from '../shared/password.ts';
 import { userCreateSchema, userLoginSchema } from './user.model.ts';
@@ -55,3 +56,13 @@ export function createUserRouter(userRepo: UserRepository) {
 
   return router;
 }
+=======
+﻿import { Router } from 'express';
+import { requireRole } from '../shared/auth-role.js';
+
+export const userRouter = Router();
+
+userRouter.get('/admin-check', requireRole('admin'), (_req, res) => {
+  res.status(200).json({ ok: true, message: 'Acceso concedido para rol admin' });
+});
+>>>>>>> sprint-5/h11-2-roles-protected-routes
