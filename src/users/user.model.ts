@@ -1,15 +1,26 @@
-import { z } from 'zod';
+﻿import { z } from 'zod';
 
-export const UserCreateInput = z.object({
+export const userCreateSchema = z.object({
   email: z.string().trim().email().max(160),
   name: z.string().trim().min(1).max(120),
+  password: z.string().min(6).max(128),
 });
 
-export type UserCreate = z.infer<typeof UserCreateInput>;
+export const userLoginSchema = z.object({
+  email: z.string().trim().email().max(160),
+  password: z.string().min(1).max(128),
+});
+
+export type UserCreateInput = z.infer<typeof userCreateSchema>;
+export type UserLoginInput = z.infer<typeof userLoginSchema>;
 
 export interface User {
   id: number;
   email: string;
   name: string;
   createdAt: string;
+}
+
+export interface UserWithPassword extends User {
+  passwordHash: string;
 }
