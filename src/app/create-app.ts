@@ -2,20 +2,14 @@
 import path from 'node:path';
 import express, { type ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
-import type { Pool } from '../shared/db.ts';
+import { type Pool } from '../shared/db.ts';
 import { logger } from '../shared/logger.ts';
 import { createTaskRepository } from '../tasks/task.repository.ts';
 import { createTaskRouter } from '../tasks/task.routes.ts';
-<<<<<<< HEAD
 import { createHabitRepository } from '../habits/habit.repository.ts';
 import { createHabitRouter } from '../habits/habit.routes.ts';
 import { createUserRepository } from '../users/user.repository.ts';
 import { createUserRouter } from '../users/user.routes.ts';
-=======
-import { createHabitRepository } from '../habits/habit.repository.js';
-import { createHabitRouter } from '../habits/habit.routes.js';
-import { userRouter } from '../users/user.routes.js';
->>>>>>> sprint-5/h11-2-roles-protected-routes
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 
@@ -28,9 +22,8 @@ const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   res.status(500).json({ error: 'Error interno del servidor' });
 };
 
-export function createApp({ pool }: { pool: Pool }) {
+export function createApp(pool: Pool) {
   const app = express();
-  app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
 
   app.use((req, _res, next) => {
@@ -43,10 +36,9 @@ export function createApp({ pool }: { pool: Pool }) {
     res.json({ status: 'ok' });
   });
 
-  app.use('/api/users', createUserRouter(createUserRepository(pool)));
+  app.use('/api/users', createUserRouter(createUserRepository()));
   app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
   app.use('/api/habits', createHabitRouter(createHabitRepository(pool)));
-  app.use('/api/users', userRouter);
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
