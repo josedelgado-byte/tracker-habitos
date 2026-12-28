@@ -8,7 +8,7 @@ import { logger } from '../shared/logger.ts';
 
 const config = loadConfig();
 const pool = createPool(config.databaseUrl);
-const app = createApp(pool);
+const app = createApp({ pool });
 
 const server = app.listen(config.port, () => {
   logger.info(`API escuchando en http://localhost:${config.port}`);
@@ -20,20 +20,10 @@ const server = app.listen(config.port, () => {
 // a mitad de una peticiÃ³n y se pueden perder datos.
 let closing = false;
 
-function flushPendingAndCloseLogs(signal: NodeJS.Signals): void {
-  try {
-    // Espacio reservado para guardar estado pendiente antes de cerrar el log
-  } catch (err) {
-    logger.error('Error al cerrar logs antes de salir', err);
-  } finally {
-    logger.close();
-  }
-}
-
-function shutdown(signal: NodeJS.Signals): void {
+function shutdown(_signal: NodeJS.Signals): void {
   if (closing) return;
   closing = true;
-  logger.info(`Recibida ${signal}: cerrando de forma ordenadaâ€¦`);
+  logger.info(`Recibida ${_signal}: cerrando de forma ordenadaâ€¦`);
 
   // TODO H6.1: guarda aquÃ­ lo pendiente y cierra tus descriptores de archivo
   // (por ejemplo, el log de operaciones de H5.2) antes de terminar.
@@ -53,5 +43,4 @@ function shutdown(signal: NodeJS.Signals): void {
 
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
-
 
