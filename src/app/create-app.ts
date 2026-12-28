@@ -36,7 +36,7 @@ export function createApp(pool: Pool) {
     res.json({ status: 'ok' });
   });
 
-  app.use('/api/users', createUserRouter(createUserRepository()));
+  app.use('/api/users', createUserRouter(createUserRepository(pool)));
   app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
   app.use('/api/habits', createHabitRouter(createHabitRepository(pool)));
 
@@ -54,3 +54,4 @@ export function createApp(pool: Pool) {
   app.use(errorHandler);
   return app;
 }
+
