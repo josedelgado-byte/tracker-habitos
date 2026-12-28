@@ -1,4 +1,4 @@
-// Prueba de integración: la API completa contra un PostgreSQL REAL (base app_test).
+﻿// Prueba de integración: la API completa contra un PostgreSQL REAL (base app_test).
 // Requisito: la base debe estar corriendo →  docker compose up -d
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ try {
 }
 
 const pool = createPool(process.env.TEST_DATABASE_URL!);
-const app = createApp({ pool });
+const app = createApp(pool);
 
 beforeEach(async () => {
   await pool.query('TRUNCATE tasks RESTART IDENTITY');
@@ -66,3 +66,7 @@ describe('API /api/tasks', () => {
     expect((await request(app).get('/api/tasks')).body).toHaveLength(1);
   });
 });
+
+
+
+

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { HabitCreateInput, HabitUpdateInput } from './habit.model.js';
-import type { HabitRepository } from './habit.repository.js';
+import { HabitCreateInput, HabitUpdateInput } from './habit.model.ts';
+import type { HabitRepository } from './habit.repository.ts';
 
 const IdParam = z.coerce.number().int().positive();
 

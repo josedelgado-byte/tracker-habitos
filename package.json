@@ -27,7 +27,11 @@
     "backlog": "node scripts/crear-backlog.mjs"
   },
   "dependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
+    "html5-qrcode": "^2.3.9",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
@@ -46,5 +50,8 @@
     "typescript-eslint": "^8.72.0",
     "vite": "^8.3.5",
     "vitest": "^5.0.5"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }
