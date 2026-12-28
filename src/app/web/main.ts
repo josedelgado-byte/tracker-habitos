@@ -1,8 +1,10 @@
+﻿import { bindSprint5Events } from './events.ts';
 // Punto de entrada del frontend. Solo arranca las pantallas de cada funcionalidad;
-// la lÃ³gica de cada una vive en su propia carpeta (src/tasks, src/sales, src/productsâ€¦).
+// la lÃƒÂ³gica de cada una vive en su propia carpeta (src/tasks, src/sales, src/productsÃ¢â‚¬Â¦).
 import { startTaskView } from '../../tasks/task.view.ts';
 
 startTaskView();
+bindSprint5Events();
 
 
 async function renderHabitCategoryReport(): Promise<void> {
@@ -21,7 +23,7 @@ async function renderHabitCategoryReport(): Promise<void> {
     }> = Array.isArray(json?.data) ? json.data : [];
 
     if (rows.length === 0) {
-      container.innerHTML = '<p class="muted">Sin datos de hábitos para agrupar.</p>';
+      container.innerHTML = '<p class="muted">Sin datos de hÃ¡bitos para agrupar.</p>';
       return;
     }
 
@@ -35,7 +37,7 @@ async function renderHabitCategoryReport(): Promise<void> {
     container.innerHTML = `
       <table class="report-table">
         <thead>
-          <tr><th>Categoría</th><th>Hábitos</th><th>Meta</th><th>Completados</th></tr>
+          <tr><th>CategorÃ­a</th><th>HÃ¡bitos</th><th>Meta</th><th>Completados</th></tr>
         </thead>
         <tbody>${bodyHtml}</tbody>
       </table>

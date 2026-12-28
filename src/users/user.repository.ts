@@ -1,10 +1,11 @@
 ﻿import type { Pool } from '../shared/db.ts';
-import type { User, UserWithPassword } from './user.model.ts';
+import type { User, UserRole, UserWithPassword } from './user.model.ts';
 
 interface UserDbRow {
   id: number;
   email: string;
   name: string;
+  role?: UserRole;
   created_at: Date | string;
 }
 
@@ -17,6 +18,7 @@ function toUser(row: UserDbRow): User {
     id: row.id,
     email: row.email,
     name: row.name,
+    role: row.role ?? 'user',
     createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
   };
 }
@@ -55,3 +57,4 @@ export function createUserRepository(pool: Pool) {
     },
   };
 }
+

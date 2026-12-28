@@ -1,5 +1,5 @@
-// Prueba de integración: la API completa contra un PostgreSQL REAL (base app_test).
-// Requisito: la base debe estar corriendo →  docker compose up -d
+﻿// Prueba de integraciÃ³n: la API completa contra un PostgreSQL REAL (base app_test).
+// Requisito: la base debe estar corriendo â†’  docker compose up -d
 import request from 'supertest';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app/create-app.ts';
@@ -12,7 +12,7 @@ try {
 }
 
 const pool = createPool(process.env.TEST_DATABASE_URL!);
-const app = createApp({ pool });
+const app = createApp(pool);
 
 beforeEach(async () => {
   await pool.query('TRUNCATE tasks RESTART IDENTITY');
@@ -39,10 +39,10 @@ describe('API /api/tasks', () => {
     expect(list.body).toHaveLength(1);
   });
 
-  it('rechaza un título vacío con 400', async () => {
+  it('rechaza un tÃ­tulo vacÃ­o con 400', async () => {
     const res = await request(app).post('/api/tasks').send({ title: '   ' });
     expect(res.status).toBe(400);
-    expect(res.body.error).toBe('Datos no válidos');
+    expect(res.body.error).toBe('Datos no vÃ¡lidos');
   });
 
   it('edita una tarea existente', async () => {
@@ -58,7 +58,7 @@ describe('API /api/tasks', () => {
     expect((await request(app).get('/api/tasks/1')).status).toBe(404);
   });
 
-  it('no permite inyección SQL en el título: se guarda como texto', async () => {
+  it('no permite inyecciÃ³n SQL en el tÃ­tulo: se guarda como texto', async () => {
     const malicious = "x'); DROP TABLE tasks; --";
     const res = await request(app).post('/api/tasks').send({ title: malicious });
     expect(res.status).toBe(201);
@@ -66,3 +66,5 @@ describe('API /api/tasks', () => {
     expect((await request(app).get('/api/tasks')).body).toHaveLength(1);
   });
 });
+
+
